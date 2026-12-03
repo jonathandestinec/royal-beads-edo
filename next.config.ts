@@ -1,11 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Fully static site: `next build` writes plain HTML/CSS/JS to `out/`.
-  // No server, no API routes, no secrets.
-  output: "export",
+  // Every public page is still prerendered as static HTML. The only server code is the
+  // dashboard sign-in (src/proxy.ts, src/app/api): credentials live in Vercel env vars.
   images: {
-    // next/image optimisation needs a server; static export serves files as-is.
+    // Images are served as-is.
     unoptimized: true,
   },
   turbopack: {
