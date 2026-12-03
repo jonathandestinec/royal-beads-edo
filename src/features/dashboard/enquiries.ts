@@ -115,10 +115,15 @@ export function newestFirst(list: Enquiry[]): Enquiry[] {
 }
 
 export async function fetchEnquiries(url: string, signal?: AbortSignal): Promise<Enquiry[]> {
-  const u = new URL(url);
+  const u = new URL(url, typeof window === "undefined" ? undefined : window.location.href);
   // Skip the browser cache so each check asks Google for the current sheet.
   u.searchParams.set("_", Date.now().toString());
   const res = await fetch(u.toString(), { cache: "no-store", signal });
+  if (res.status === 401) {
+    // Signed out (the session ran out): reloading lands on the sign-in page.
+    if (typeof window !== "undefined") window.location.reload();
+    throw new Error("Signed out");
+  }
   if (!res.ok) throw new Error(`The sheet answered ${res.status}`);
   const text = await res.text();
   if (/^\s*</.test(text)) throw new Error("The link returned a web page, not CSV. Publish the sheet as CSV.");

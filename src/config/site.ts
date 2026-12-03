@@ -75,10 +75,14 @@ export const CHAT_CONFIG_SRC = "https://files.bpcontent.cloud/2026/11/24/14/2026
 /**
  * Enquiries dashboard (/dashboard). The "Enquiries" tab of the enquiries Google Sheet,
  * published to the web as CSV (File > Share > Publish to web > Enquiries > CSV).
- * The link is public by design: the sheet holds test enquiries only. Empty shows the setup steps.
+ * Read only on the server, by /api/enquiries, which needs the dashboard sign-in. The sheet holds
+ * test enquiries only.
  */
 export const DASHBOARD_CSV_URL =
   "https://docs.google.com/spreadsheets/d/e/2PACX-1vTKRP8f86cs7jpcmfr8V7WGGqmRMRg1uKlgLoKGTfqMqdA56pDXW5SEgJ16pWj0P723E-X5EzwJoCz3/pub?gid=851769811&single=true&output=csv";
+
+/** Where the signed-in dashboard reads enquiries from (src/app/api/enquiries/route.ts). */
+export const DASHBOARD_FEED = "/api/enquiries";
 
 /** How often the dashboard checks the sheet for new enquiries, in seconds. */
 export const DASHBOARD_REFRESH_SECONDS = 20;

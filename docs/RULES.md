@@ -46,7 +46,7 @@ Every new feature, section, image, video or copy change is checked against this 
 ## Safety rules (from the brief)
 
 - S1. Test data only.
-- S2. No passwords, API keys or bot tokens in the code or the repo. The site stays static, with no backend.
+- S2. No passwords, API keys or bot tokens in the code or the repo. Public pages stay static. The only server code is the locked enquiries dashboard (`/dashboard`): its sign-in reads `DASHBOARD_USER` and `DASHBOARD_PASSWORD` from Vercel env vars, and the sheet is read on the server.
 - S3. Camera and selfie features run fully in the browser. Nothing is uploaded.
 - S4. Turn the n8n workflow off after demo day.
 

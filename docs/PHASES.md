@@ -51,6 +51,7 @@ Answers the client's main problem: customers can't see a set on themselves befor
 - [ ] Whole-workflow screenshot for the hand-in
 - [x] Enquiries dashboard at /dashboard: live counts by label, searchable list, checks the sheet every 20 s
 - [x] Dashboard link: Enquiries tab published as CSV, live at /dashboard
+- [x] Dashboard locked behind a staff sign-in at /dashboard/login (3 Dec); credentials in Vercel env vars, sheet read on the server (S2)
 - [x] Tutor's Botpress approval screenshot in the hand-in folder (24 Nov)
 - [x] Sheet screenshot with the HOT row in the hand-in folder (25 Nov)
 - [ ] Demo rehearsal and a backup screen recording of the try-on
