@@ -16,6 +16,8 @@ export function Footer() {
             {site.location.area}, {site.location.city}
             <br />
             {site.hours}
+            <br />
+            {site.shipping}
           </p>
           <p className="m-0 text-[13px] md:text-right">
             Images marked &ldquo;Concept image&rdquo; are AI-generated concepts, not real customers or finished work.

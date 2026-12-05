@@ -94,7 +94,7 @@ export function Enquire() {
         </Link>
 
         <p className="m-0 text-sm tracking-wide text-sand">
-          {area}, {city} · {site.hours}
+          {area}, {city} · {site.hours} · {site.shipping}
         </p>
       </div>
     </section>
