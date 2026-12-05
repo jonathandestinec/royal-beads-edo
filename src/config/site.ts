@@ -30,6 +30,7 @@ export const site = {
     country: "Nigeria",
   },
   hours: "Monday to Saturday, 9am to 6pm",
+  shipping: "We ship abroad",
   /** Custom sets usually take 2 to 3 weeks. Only the workshop confirms a ready date. */
   customSetLeadTime: "2 to 3 weeks",
 } as const;

@@ -70,11 +70,12 @@ export function Hero() {
         </div>
       </motion.div>
 
-      {/* A quiet scroll cue: a short line that keeps drawing downwards. */}
+      {/* A quiet scroll cue: a short line that keeps drawing downwards. Wide, tall screens only:
+          on phones the hero buttons sit at the bottom, where the cue would cover them. */}
       <a
         href="#opening"
         aria-label="Scroll to the story"
-        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-[11px] uppercase tracking-[0.3em] text-cream/70 [@media(min-height:900px)]:flex"
+        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-[11px] uppercase tracking-[0.3em] text-cream/70 [@media(min-height:900px)_and_(min-width:1024px)]:flex"
       >
         Scroll
         <span className="relative block h-10 w-px overflow-hidden bg-cream/20">

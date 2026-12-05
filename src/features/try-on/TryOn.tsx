@@ -330,7 +330,8 @@ export default function TryOn() {
 
         <div className="flex flex-col gap-2">
           <p className="m-0 text-sm text-sand">Love this look?</p>
-          <div className="grid grid-cols-2 gap-3">
+          {/* Room on the right on phones, so the chat bubble never covers Enquire. */}
+          <div className="grid grid-cols-2 gap-3 pr-[76px] md:pr-0">
             <button
               type="button"
               onClick={takePhoto}

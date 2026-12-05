@@ -61,6 +61,11 @@ Answers the client's main problem: customers can't see a set on themselves befor
 
 - [x] Bridal regalia builder at /regalia: bride, groom or both; crown, neck piece, wrists, attire; live preview of the concept designs; price range per piece and for the set (C3); buy or rent; no ready dates (C1); "Enquire about this set" prefills the form with the set (R3); "Try this crown and necklace on" opens the try-on with that look; linked from Occasions and Your day
 
+## Phase 6. Hand-in polish (5 Dec)
+
+- [x] Phone overlaps: the hero's Scroll cue only shows on wide, tall screens, so it no longer sits on the hero buttons on tall phones; the try-on's Take photo and Enquire row leaves room for the chat bubble (R5)
+- [x] "We ship abroad" under the opening hours in Your day and the footer, answering the card's "Do you ship abroad?" on the page (R2, R4)
+
 ## Later (only if time allows)
 
 - Occasion guide with "shop this look" links
