@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { CowrieMark } from "@/components/brand/CowrieMark";
 import { EnquireButton } from "@/components/ui/EnquireButton";
 import { site } from "@/config/site";
+import { setSubject } from "@/features/enquiry/subject";
 import { CROWNS, NECKLACES } from "@/features/try-on/sets";
 import { artThumb } from "./art";
 import { Figure } from "./Figure";
@@ -13,7 +14,6 @@ import {
   DEFAULT_LOOK,
   PIECES,
   SLOTS,
-  enquiryMessage,
   partyRange,
   piece,
   pieceRange,
@@ -36,7 +36,7 @@ const ease = [0.2, 0.7, 0.2, 1] as const;
 /**
  * The bridal regalia builder. The customer builds a bride, groom or couple look piece by piece,
  * sees it on an illustrated figure, and gets a price range for each piece and for the set.
- * "Enquire about this set" opens the Royal Beads Edo n8n form with the set written into the message.
+ * "Enquire about this set" opens the Enquire form with the set and its price range.
  * Price ranges only, and never a ready date (docs/RULES.md, C1 and C3).
  */
 export default function Builder() {
@@ -258,7 +258,7 @@ export default function Builder() {
           <p className="mt-4 mb-0 text-[13px] leading-relaxed text-saoky">
             These are price ranges. Your final price is agreed with our team. Every set is made to order: custom sets usually take {site.customSetLeadTime}, and only our workshop confirms your ready date.
           </p>
-          <EnquireButton message={enquiryMessage(party, looks, plan)} className="mt-6 w-full">
+          <EnquireButton subject={setSubject(party, looks, plan)} className="mt-6 w-full">
             Enquire about this set
           </EnquireButton>
           {tryOn && (

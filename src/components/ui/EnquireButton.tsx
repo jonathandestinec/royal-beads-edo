@@ -1,4 +1,6 @@
-import { buildEnquireUrl, ENQUIRE_FORM_URL } from "@/config/site";
+"use client";
+
+import { useEnquireLink } from "@/features/enquiry/EnquiryProvider";
 
 type Variant = "coral" | "cream" | "brown" | "ghost";
 
@@ -10,25 +12,24 @@ const styles: Record<Variant, string> = {
 };
 
 type EnquireButtonProps = {
-  /** Optional text to pre-fill in the form's Message field. */
-  message?: string;
+  /** What the button is about, from src/features/enquiry/subject.ts. The form shows it back to them. */
+  subject?: string;
   children?: React.ReactNode;
   variant?: Variant;
   className?: string;
 };
 
-/** The main call to action. Opens the Royal Beads Edo n8n Enquire form (or the on-page section until it exists). */
+/** The main call to action. Opens the Enquire form over the page. */
 export function EnquireButton({
-  message,
+  subject,
   children = "Enquire",
   variant = "coral",
   className = "",
 }: EnquireButtonProps) {
-  const external = Boolean(ENQUIRE_FORM_URL);
+  const link = useEnquireLink(subject);
   return (
     <a
-      href={buildEnquireUrl(message)}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      {...link}
       className={`${pill} ${styles[variant]} ${className}`}
     >
       {children}

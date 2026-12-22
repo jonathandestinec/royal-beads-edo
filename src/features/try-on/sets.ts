@@ -62,12 +62,3 @@ export function findNecklace(id: string): NecklaceSet {
 export function findCrown(id: string): CrownSet {
   return CROWNS.find((c) => c.id === id) ?? CROWNS[0];
 }
-
-/** The Enquire message for a look, in the customer's words. No date, no price. */
-export function lookMessage(necklaceId: string, crownId: string): string {
-  const n = findNecklace(necklaceId);
-  const c = findCrown(crownId);
-  const parts = [n.id !== "none" ? `the ${n.name.toLowerCase()}` : "", c.id !== "none" ? `the ${c.name.toLowerCase()}` : ""].filter(Boolean);
-  const look = parts.length ? parts.join(" with ") : "a coral set";
-  return `Hello, I tried on ${look} in the virtual try-on and I love this look. I'd like to ask about it.`;
-}

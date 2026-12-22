@@ -62,7 +62,7 @@ export function Enquire() {
         </div>
 
         <div className="flex flex-col items-center gap-2">
-          <EnquireButton className="!h-14 !px-9 text-[17px]" message="Hello, I'd like to enquire about a set for my event.">
+          <EnquireButton className="!h-14 !px-9 text-[17px]">
             Enquire about a set
           </EnquireButton>
           <svg viewBox="0 0 300 30" className="h-6 w-[260px]" aria-hidden="true">
