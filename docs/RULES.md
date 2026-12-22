@@ -16,7 +16,7 @@ Every new feature, section, image, video or copy change is checked against this 
 - R3. **Every Enquire/Book button opens the Royal Beads Edo n8n form**: `https://deestnee.app.n8n.cloud/form/royal-beads-edo-enquiry`. Where a set is chosen, it is prefilled in `Message`. No other order route.
 - R4. Uses the **client's real name, area and services**: Royal Beads Edo, Oba Market area, Benin City, coral beads and traditional attire. No lorem ipsum, no "placeholder", "demo" or "assumption" text.
 - R5. **Looks good on a phone.** Check at 375 px wide: no sideways scroll, text readable, buttons tappable, chat bubble not covering buttons.
-- R6. **Live on a link** (royal-beads-edo.vercel.app). Never leave `main` broken.
+- R6. **Live on a link** (royalbeads.destine.dev; royal-beads-edo.vercel.app still works). Never leave `main` broken.
 
 ### AI images (10 pts)
 - R7. **One big top image and three service images**, all AI-made, in one consistent style and colour (warm photoreal, deep browns and cream, coral accent). The **AI hero image is the first thing on the page**. Video may come after it, never in place of it.

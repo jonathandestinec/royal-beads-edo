@@ -10,7 +10,7 @@ Deadlines: Wed 25 Nov (images, website, chatbot) · Fri 27 Nov (publish, test, d
 
 - [x] Client brief written and approved by Ella (WhatsApp, 23 Nov, 3:14 PM)
 - [x] 5 AI images made, prompts saved in the hand-in folder
-- [x] Story site live at royal-beads-edo.vercel.app (`main` is the live branch)
+- [x] Story site live at royalbeads.destine.dev, and still at royal-beads-edo.vercel.app (`main` is the live branch)
 - [x] Every Enquire button opens the n8n Enquire form
 - [x] Botpress chatbot embedded; 5 tests run and screenshotted (1 refusal)
 - [x] n8n workflow on n8n Cloud, "Enquiry form" node published
