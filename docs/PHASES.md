@@ -68,7 +68,7 @@ Answers the client's main problem: customers can't see a set on themselves befor
 
 ## Phase 7. Enquiries on the site (22 Dec)
 
-- [ ] The site's own Enquire form replaces the paused n8n form: opens over the page, shows the chosen occasion, set or look, and is also a page at /enquire (R3)
+- [x] The site's own Enquire form replaces the paused n8n form: opens over the page, shows the chosen occasion, set or look, and is also a page at /enquire (R3)
 - [x] Enquiries saved in a private database and read only on the locked dashboard; the Google Sheet is no longer used (S2)
 - [x] Labels by rule: CHECK under 3 weeks away, HOT with a built set or a date, else WARM (C2)
 - [ ] The chat assistant's answers link to /enquire (changed in Botpress)

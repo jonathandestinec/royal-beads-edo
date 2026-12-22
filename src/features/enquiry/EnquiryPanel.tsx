@@ -142,7 +142,7 @@ function Card({ subject, art, label, children }: { subject: Subject; art: Art; l
         <span className="relative flex h-[136px] w-[88px] shrink-0 flex-col items-center overflow-hidden rounded-xl bg-night pt-3">
           <span className="flex h-[46px] items-end">{art.head && <Bead src={art.head} className="h-[46px] w-[56px] shrink-0" />}</span>
           <span className="flex h-[62px]">{art.neck && <Bead src={art.neck} className="h-[62px] w-[120px] shrink-0" />}</span>
-          <span className={tag}>Concept design</span>
+          <span className={tag}>Concept image</span>
         </span>
       )}
       <span className="flex min-w-0 flex-1 flex-col gap-1">
