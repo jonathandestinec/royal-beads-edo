@@ -58,7 +58,7 @@ export function EnquiryPanel({ subjectId, onClose }: Props) {
           </div>
           <div
             // On a page of its own, leave room at the end for the chat bubble.
-            className={`grow bg-cream px-5 pt-7 text-espresso [clip-path:polygon(14px_0,calc(100%-14px)_0,100%_14px,100%_100%,0_100%,0_14px)] lg:px-12 lg:pt-7 lg:pb-9 lg:[clip-path:none] ${onClose ? "pb-10" : "pb-28"}`}
+            className={`grow bg-cream px-5 pt-7 text-espresso [clip-path:polygon(14px_0,calc(100%-14px)_0,100%_14px,100%_100%,0_100%,0_14px)] lg:bg-transparent lg:px-12 lg:pt-7 lg:pb-9 lg:[clip-path:none] ${onClose ? "pb-10" : "pb-28"}`}
           >
             <div className="sm:mx-auto sm:max-w-[560px] lg:mx-0 lg:max-w-none">
               <EnquiryForm subject={subject} onSent={setSent} />
@@ -140,8 +140,8 @@ function Card({ subject, art, label, children }: { subject: Subject; art: Art; l
       )}
       {hasArt && (
         <span className="relative flex h-[136px] w-[88px] shrink-0 flex-col items-center overflow-hidden rounded-xl bg-night pt-3">
-          <span className="flex h-[46px] items-end">{art.head && <Bead src={art.head} className="h-[46px] w-[56px]" />}</span>
-          <span className="flex h-[62px]">{art.neck && <Bead src={art.neck} className="h-[62px] w-[120px]" />}</span>
+          <span className="flex h-[46px] items-end">{art.head && <Bead src={art.head} className="h-[46px] w-[56px] shrink-0" />}</span>
+          <span className="flex h-[62px]">{art.neck && <Bead src={art.neck} className="h-[62px] w-[120px] shrink-0" />}</span>
           <span className={tag}>Concept design</span>
         </span>
       )}
@@ -162,7 +162,7 @@ function Card({ subject, art, label, children }: { subject: Subject; art: Art; l
 
 function Bead({ src, className }: { src: string; className: string }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} alt="" className={`max-w-none shrink-0 object-contain ${className}`} />;
+  return <img src={src} alt="" className={`max-w-none object-contain ${className}`} />;
 }
 
 /** The piece on the left of the form on wide screens, or the shop itself when nothing was chosen. */
@@ -175,8 +175,8 @@ function Beside({ subject, art, sent, onClose }: { subject: Subject | null; art:
       <>
         <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_50%_55%,rgba(210,120,60,0.3),transparent_68%)] px-9 pt-14 pb-4">
           <ConceptLabel className="top-7 left-7" />
-          {art.head && <Bead src={art.head} className="min-h-0 w-[164px] shrink" />}
-          {art.neck && <Bead src={art.neck} className="min-h-0 w-[280px] shrink" />}
+          {art.head && <Bead src={art.head} className="min-h-0 w-[164px]" />}
+          {art.neck && <Bead src={art.neck} className="min-h-0 w-[280px]" />}
         </div>
         <div className="flex flex-col gap-2.5 px-9 pb-10">
           <span className={`${small} text-sand`}>{label}</span>

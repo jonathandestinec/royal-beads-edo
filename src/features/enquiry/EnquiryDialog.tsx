@@ -40,7 +40,7 @@ export default function EnquiryDialog({ subject, onClose }: { subject?: string; 
         // Only the space around the card is the dialog itself.
         if (e.target === e.currentTarget) onClose();
       }}
-      className="enquiry-dialog m-0 h-[100dvh] max-h-none w-full max-w-none overflow-y-auto overscroll-contain border-0 bg-night p-0 text-cream lg:m-auto lg:h-auto lg:w-[1080px] lg:max-w-[calc(100vw-48px)] lg:overflow-hidden lg:bg-transparent"
+      className="enquiry-dialog m-0 h-[100dvh] max-h-none w-full max-w-none overflow-y-auto overscroll-contain border-0 bg-night p-0 text-cream lg:m-auto lg:h-fit lg:w-[1080px] lg:max-w-[calc(100vw-48px)] lg:overflow-hidden lg:bg-transparent"
     >
       <EnquiryPanel subjectId={subject} onClose={onClose} />
     </dialog>
