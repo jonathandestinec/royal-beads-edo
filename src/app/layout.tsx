@@ -4,6 +4,7 @@ import "./globals.css";
 import { site } from "@/config/site";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ChatWidget } from "@/components/ui/ChatWidget";
+import { EnquiryProvider } from "@/features/enquiry/EnquiryProvider";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -59,7 +60,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${fraunces.variable} ${gloock.variable} ${outfit.variable} antialiased`}
     >
       <body className="min-h-full">
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <EnquiryProvider>{children}</EnquiryProvider>
+        </MotionProvider>
         <ChatWidget />
       </body>
     </html>

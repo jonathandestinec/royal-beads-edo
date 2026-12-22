@@ -5,8 +5,9 @@ import Link from "next/link";
 import type { FaceLandmarker } from "@mediapipe/tasks-vision";
 import { CowrieMark } from "@/components/brand/CowrieMark";
 import { EnquireButton, pill, pillStyles } from "@/components/ui/EnquireButton";
-import { CROWNS, NECKLACES, findCrown, findNecklace, lookMessage } from "./sets";
+import { CROWNS, NECKLACES, findCrown, findNecklace } from "./sets";
 import { crownSprite, necklaceSprite, thumb } from "./sprites";
+import { lookSubject } from "@/features/enquiry/subject";
 import type { Mode, Pose, Smoother as SmootherType } from "./tracking";
 
 type Tracking = typeof import("./tracking");
@@ -340,7 +341,7 @@ export default function TryOn() {
             >
               Take photo
             </button>
-            <EnquireButton message={lookMessage(necklace, crown)} className="!px-4">
+            <EnquireButton subject={lookSubject(necklace, crown)} className="!px-4">
               Enquire
             </EnquireButton>
           </div>

@@ -4,7 +4,7 @@ Where the project is, what's done and what's next. Update this file in the same 
 
 Deadlines: Wed 25 Nov (images, website, chatbot) · Fri 27 Nov (publish, test, demo day).
 
-**Current phase: 4. Enquiry automation and demo** (Phases 2 and 3 done and live 24 Nov; the group n8n project was cancelled 25 Nov)
+**Current phase: 7. Enquiries on the site** (the capstone is graded). Before it: 4. Enquiry automation and demo (Phases 2 and 3 done and live 24 Nov; the group n8n project was cancelled 25 Nov)
 
 ## Phase 1. Scored basics (done 24 Nov)
 
@@ -55,7 +55,7 @@ Answers the client's main problem: customers can't see a set on themselves befor
 - [x] Tutor's Botpress approval screenshot in the hand-in folder (24 Nov)
 - [x] Sheet screenshot with the HOT row in the hand-in folder (25 Nov)
 - [ ] Demo rehearsal and a backup screen recording of the try-on
-- [ ] Turn the workflow off after demo day (S4)
+- [x] Turn the workflow off after demo day (S4): retired, see Phase 7
 
 ## Phase 5. Extras (built 25 Nov, live)
 
@@ -65,6 +65,13 @@ Answers the client's main problem: customers can't see a set on themselves befor
 
 - [x] Phone overlaps: the hero's Scroll cue only shows on wide, tall screens, so it no longer sits on the hero buttons on tall phones; the try-on's Take photo and Enquire row leaves room for the chat bubble (R5)
 - [x] "We ship abroad" under the opening hours in Your day and the footer, answering the card's "Do you ship abroad?" on the page (R2, R4)
+
+## Phase 7. Enquiries on the site (22 Dec)
+
+- [x] The site's own Enquire form replaces the paused n8n form: opens over the page, shows the chosen occasion, set or look, and is also a page at /enquire (R3)
+- [x] Enquiries saved in a private database and read only on the locked dashboard; the Google Sheet is no longer used (S2)
+- [x] Labels by rule: CHECK under 3 weeks away, HOT with a built set or a date, else WARM (C2)
+- [ ] The chat assistant's answers link to /enquire (changed in Botpress)
 
 ## Later (only if time allows)
 

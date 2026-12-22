@@ -135,24 +135,3 @@ export const rangeText = (r: Range) => (r[1] ? `${money(r[0])} to ${money(r[1])}
 export function hasRentPiece(who: Who, look: Look): boolean {
   return SLOTS.some((s) => Boolean(piece(who, s.id, look[s.id]).rent));
 }
-
-function describe(who: Who, look: Look): string {
-  const names = SLOTS.map((s) => piece(who, s.id, look[s.id]))
-    .filter((p) => p.id !== "none")
-    .map((p) => p.name.toLowerCase());
-  return names.length ? names.join(", ") : "beads to be chosen with you";
-}
-
-/**
- * The Enquire message, in the customer's words. It names the pieces and the price range shown,
- * and leaves the event date for the customer to add: only the workshop confirms ready dates.
- */
-export function enquiryMessage(party: Party, looks: Record<Who, Look>, plan: Plan): string {
-  const whos: Who[] = party === "couple" ? ["bride", "groom"] : [party];
-  const sets = whos.map((w) => `${w === "bride" ? "Bride" : "Groom"}: ${describe(w, looks[w])}.`).join(" ");
-  const what = party === "couple" ? "a bride and groom set" : `a ${party} set`;
-  const how = plan === "rent" ? "to rent (any attire made to measure, to keep)" : "to buy";
-  return `Hello, I built ${what} in the regalia builder, ${how}. ${sets} The price range shown was ${rangeText(
-    partyRange(party, looks, plan),
-  )}. I'd like to ask about this set. Our event date is: `;
-}

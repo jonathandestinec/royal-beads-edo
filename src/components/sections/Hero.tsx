@@ -63,7 +63,7 @@ export function Hero() {
           {site.brand} by {site.name} · {site.location.area}
         </p>
         <div className="mt-2 flex flex-wrap gap-3">
-          <EnquireButton message="Hello, I'd like to ask about a coral set.">Enquire about a set</EnquireButton>
+          <EnquireButton>Enquire about a set</EnquireButton>
           <a href="#opening" className={`${pill} ${pillStyles.ghost} bg-night/30 backdrop-blur-[2px]`}>
             Begin the story
           </a>

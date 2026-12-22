@@ -6,9 +6,9 @@ import { Wordmark } from "@/components/brand/Wordmark";
 import { type Enquiry, type Label, LABELS, fetchEnquiries, maskEmail, maskPhone } from "./enquiries";
 
 const labelStyle: Record<Label, { dot: string; chip: string; bar: string; note: string }> = {
-  HOT: { dot: "bg-coral", chip: "bg-coral/20 text-coral-soft ring-coral/40", bar: "bg-coral", note: "Ready to buy or book" },
-  WARM: { dot: "bg-gold", chip: "bg-gold/15 text-gold-soft ring-gold/35", bar: "bg-gold", note: "Asking questions" },
-  CHECK: { dot: "bg-sand", chip: "bg-sand/15 text-sand ring-sand/35", bar: "bg-sand", note: "A person must handle it" },
+  HOT: { dot: "bg-coral", chip: "bg-coral/20 text-coral-soft ring-coral/40", bar: "bg-coral", note: "Built a set or has a date" },
+  WARM: { dot: "bg-gold", chip: "bg-gold/15 text-gold-soft ring-gold/35", bar: "bg-gold", note: "Asking a question" },
+  CHECK: { dot: "bg-sand", chip: "bg-sand/15 text-sand ring-sand/35", bar: "bg-sand", note: "Event in under 3 weeks" },
 };
 
 type Status = { kind: "loading" } | { kind: "ok" } | { kind: "error"; message: string };
@@ -21,8 +21,11 @@ function timeAgo(from: number, now: number): string {
 }
 
 function formatDate(e: Enquiry): string {
-  if (!e.date) return e.dateText || "No date";
-  return e.date.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  return new Date(e.createdAt).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+}
+
+function formatEventDate(date: string): string {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
 
 export function Dashboard() {
@@ -52,7 +55,7 @@ export function Dashboard() {
       setStatus({ kind: "ok" });
       setUpdatedAt(Date.now());
     } catch (err) {
-      setStatus({ kind: "error", message: err instanceof Error ? err.message : "Could not read the sheet" });
+      setStatus({ kind: "error", message: err instanceof Error ? err.message : "Could not read the enquiries" });
     } finally {
       busy.current = false;
     }
@@ -80,7 +83,7 @@ export function Dashboard() {
 
   const counts = useMemo(() => {
     const byLabel: Record<Label, number> = { HOT: 0, WARM: 0, CHECK: 0 };
-    for (const e of rows) if (e.label) byLabel[e.label]++;
+    for (const e of rows) byLabel[e.label]++;
     return { byLabel };
   }, [rows]);
 
@@ -89,7 +92,7 @@ export function Dashboard() {
     return rows.filter(
       (e) =>
         (label === "all" || e.label === label) &&
-        (!q || `${e.name} ${e.message}`.toLowerCase().includes(q)),
+        (!q || `${e.name} ${e.about} ${e.message}`.toLowerCase().includes(q)),
     );
   }, [rows, label, query]);
 
@@ -105,7 +108,7 @@ export function Dashboard() {
             Enquiries dashboard
           </h1>
           <p className="m-0 mt-2 text-[14px] text-muted">
-            Every enquiry from the Royal Beads Edo Enquire form, sorted by the AI. Read only.
+            Every enquiry from the Royal Beads Edo Enquire form, sorted by event date and what they asked about. Read only.
           </p>
         </div>
         <LiveBadge status={status} updatedAt={updatedAt} now={now} onRefresh={load} />
@@ -114,7 +117,7 @@ export function Dashboard() {
       <>
         {status.kind === "error" && (
           <p role="alert" className="mt-5 rounded-lg bg-maroon/60 px-4 py-3 text-[14px] text-sand">
-            {status.message}. Showing the last rows read{updatedAt ? ` (${timeAgo(updatedAt, now)})` : ""}. It tries
+            {status.message}. Showing the last ones read{updatedAt ? ` (${timeAgo(updatedAt, now)})` : ""}. It tries
             again every {DASHBOARD_REFRESH_SECONDS} seconds.
           </p>
         )}
@@ -179,8 +182,8 @@ export function Dashboard() {
               type="search"
               value={query}
               onChange={(ev) => setQuery(ev.target.value)}
-              placeholder="Search name or message"
-              aria-label="Search name or message"
+              placeholder="Search name, set or message"
+              aria-label="Search name, set or message"
               className="mt-3 w-full min-w-0 rounded-lg bg-espresso px-3 py-2.5 text-[15px] text-cream ring-1 ring-saoky outline-none placeholder:text-taupe focus:ring-gold"
             />
 
@@ -202,13 +205,16 @@ export function Dashboard() {
             {status.kind === "ok" && shown.length === 0 && total > 0 && (
               <p className="mt-4 text-[14px] text-taupe">No enquiries match these filters.</p>
             )}
-            {status.kind === "loading" && <p className="mt-4 text-[14px] text-taupe">Reading the sheet…</p>}
+            {status.kind === "loading" && <p className="mt-4 text-[14px] text-taupe">Reading the enquiries…</p>}
+            {status.kind === "ok" && total === 0 && (
+              <p className="mt-4 text-[14px] text-taupe">No enquiries yet. New ones show here.</p>
+            )}
           </section>
         </div>
 
         <p className="mt-10 max-w-[70ch] text-[12px] leading-relaxed text-taupe">
-          This page reads the enquiries Google Sheet and checks it every {DASHBOARD_REFRESH_SECONDS} seconds. Only
-          signed-in staff can open it, and the sheet holds test enquiries only. Contacts stay hidden until you tap
+          This page checks for new enquiries every {DASHBOARD_REFRESH_SECONDS} seconds while it is open. Only
+          signed-in staff can open it. Contacts stay hidden until you tap
           &ldquo;Show contacts&rdquo;.
         </p>
       </>
@@ -251,7 +257,7 @@ function LiveBadge({
 }
 
 function EnquiryRow({ e, isNew, showContacts }: { e: Enquiry; isNew: boolean; showContacts: boolean }) {
-  const s = e.label ? labelStyle[e.label] : null;
+  const s = labelStyle[e.label];
   const email = showContacts ? e.email : maskEmail(e.email);
   const phone = showContacts ? e.phone : maskPhone(e.phone);
   return (
@@ -260,18 +266,20 @@ function EnquiryRow({ e, isNew, showContacts }: { e: Enquiry; isNew: boolean; sh
     >
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <span
-          className={`rounded-full px-2.5 py-0.5 text-[12px] font-medium tracking-[0.08em] ring-1 ${s ? s.chip : "text-taupe ring-saoky"}`}
+          className={`rounded-full px-2.5 py-0.5 text-[12px] font-medium tracking-[0.08em] ring-1 ${s.chip}`}
         >
-          {e.label ?? "No label"}
+          {e.label}
         </span>
-        <span className="text-[15px] font-medium text-paper">{e.name || "No name"}</span>
+        <span className="text-[15px] font-medium text-paper">{e.name}</span>
         {isNew && <span className="text-[12px] text-coral-soft">New</span>}
-        <time className="ml-auto text-[13px] text-taupe tabular-nums" dateTime={e.date?.toISOString()}>
+        <time className="ml-auto text-[13px] text-taupe tabular-nums" dateTime={e.createdAt}>
           {formatDate(e)}
         </time>
       </div>
-      <p className="m-0 mt-2 text-[15px] leading-relaxed break-words text-cream">{e.message || "No message"}</p>
+      {e.about && <p className="m-0 mt-2 text-[14px] leading-relaxed break-words text-gold-soft">{e.about}</p>}
+      {e.message && <p className="m-0 mt-2 text-[15px] leading-relaxed break-words whitespace-pre-line text-cream">{e.message}</p>}
       <p className="m-0 mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted">
+        {e.eventDate && <span>Event: {formatEventDate(e.eventDate)}</span>}
         {email && <span className="break-all">{email}</span>}
         {phone && <span>{phone}</span>}
       </p>

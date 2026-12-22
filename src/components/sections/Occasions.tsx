@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { occasions, slate, type Occasion } from "@/data/content";
-import { buildEnquireUrl, enquireLinkProps } from "@/config/site";
+import { useEnquireLink } from "@/features/enquiry/EnquiryProvider";
+import { occasionSubject } from "@/features/enquiry/subject";
 import { ConceptLabel, PhotoCredit } from "@/components/film/Film";
 import { CowrieMark } from "@/components/brand/CowrieMark";
 
@@ -17,6 +18,7 @@ export function Occasions() {
   const track = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const [distance, setDistance] = useState(0);
+  const ask = useEnquireLink();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   // Slide exactly far enough for the last panel to land fully on screen, clear of the chapter rail.
   const x = useTransform(scrollYProgress, [0.08, 0.92], reduce ? [0, 0] : [0, -distance]);
@@ -65,7 +67,7 @@ export function Occasions() {
           <div className="flex w-[22vw] max-w-[340px] shrink-0 flex-col justify-center gap-4">
             <CowrieMark variant="small" size={28} color="#e8d9c0" />
             <p className="m-0 font-display soft text-[40px] leading-tight font-semibold">Not sure which set?</p>
-            <a href={buildEnquireUrl("Hello, which set would suit my occasion?")} {...enquireLinkProps} className="self-start text-lg font-semibold text-coral-soft underline underline-offset-4">
+            <a {...ask} className="self-start text-lg font-semibold text-coral-soft underline underline-offset-4">
               Ask us
             </a>
           </div>
@@ -76,10 +78,10 @@ export function Occasions() {
 }
 
 function Card({ o, className }: { o: Occasion; className: string }) {
+  const link = useEnquireLink(occasionSubject(o.title));
   return (
     <motion.a
-      href={buildEnquireUrl(`Hello, I'd like to ask about ${o.title.toLowerCase()} sets.`)}
-      {...enquireLinkProps}
+      {...link}
       whileHover="hover"
       className={`notch group relative flex h-[min(62svh,560px)] flex-col justify-end overflow-hidden bg-night p-3 no-underline ${className}`}
     >
