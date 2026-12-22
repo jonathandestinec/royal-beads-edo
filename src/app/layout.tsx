@@ -30,7 +30,7 @@ const title = `${site.brand} by ${site.name} | Coral beads & traditional attire,
  * page as og:image and twitter:image; pages override the title and description only.
  */
 export const metadata: Metadata = {
-  metadataBase: new URL("https://royal-beads-edo.vercel.app"),
+  metadataBase: new URL("https://royalbeads.destine.dev"),
   title,
   description: site.description,
   openGraph: {
